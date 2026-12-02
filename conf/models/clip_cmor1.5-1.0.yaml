@@ -1,0 +1,12 @@
+name: clip_cmor1.5-1.0
+instance:
+  _target_: fmlab.fms.clip.clip.CLIP
+  model_id: openai/clip-vit-base-patch32
+  batch_size: 64
+  transforms:
+    _target_: fmlab.datatools.transforms.WaveletScalogram
+    fs: 256
+    wavelet: cmor1.5-1.0
+    min_frequency: 1
+    max_frequency: 65
+    num_frequencies: 100
